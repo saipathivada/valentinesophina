@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sophina</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Floating cat pictures background */
+        .cats-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .cat-pic {
+            position: absolute;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            border: 4px solid white;
+            object-fit: cover;
+            animation: floatCat 6s ease-in-out infinite;
+        }
+
+        @keyframes floatCat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            z-index: 10;
+            position: relative;
+        }
+
+        .question-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .question-page.hidden {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+            position: absolute;
+        }
+
+        .heart-icon {
+            font-size: 70px;
+            color: #e74c3c;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        h1 {
+            color: #c41e3a;
+            font-size: 2.5rem;
+            margin: 30px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .name {
+            color: #e74c3c;
+            font-style: italic;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn i {
+            font-size: 1.1rem;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a5a);
+            color: white;
+            box-shadow: 0 4px 15px rgba(238, 90, 90, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(238, 90, 90, 0.6);
+        }
+
+        .btn-no {
+            background: linear-gradient(45deg, #a0a0a0, #888888);
+            color: white;
+            position: fixed;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: left 0.25s ease-out,
+                        top 0.25s ease-out,
+                        transform 0.2s ease;
+            user-select: none;
+        }
+
+        .btn-no:hover {
+            transform: scale(0.95);
+        }
+
+        .btn-placeholder {
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            visibility: hidden;
+        }
+
+        .btn-placeholder::before {
+            content: "No";
+            padding-left: 20px;
+        }
+
+        /* Celebration Page */
+        .celebration-page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1s ease;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .celebration-page.show {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+            to { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        .celebration-page h1 {
+            font-size: 2.8rem;
+            color: #c41e3a;
+            animation: celebrate 0.5s ease infinite alternate;
+        }
+
+        @keyframes celebrate {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        .celebration-page p {
+            font-size: 1.5rem;
+            color: #666;
+            margin-top: 20px;
+        }
+
+        .big-heart {
+            font-size: 120px;
+            color: #e74c3c;
+            animation: heartBeat 0.8s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.2); }
+        }
+
+        /* Floating hearts animation */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: #e74c3c;
+            animation: floatUp 4s ease-in forwards;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: gold;
+            border-radius: 50%;
+            animation: sparkle 1s ease-out forwards;
+        }
+
+        @keyframes sparkle {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        /* Cat gallery in celebration */
+        .cat-gallery {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cat-gallery img {
+            width: 120px;
+            height: 120px;
+            border-radius: 15px;
+            object-fit: cover;
+            border: 3px solid #ff6b6b;
+            animation: popIn 0.5s ease backwards;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0) rotate(-20deg); opacity: 0; }
+            to { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .love-text {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 30px;
+            font-size: 1.3rem;
+            color: #666;
+        }
+
+        .love-text i {
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background cats -->
+    <div class="cats-background" id="catsBackground"></div>
+
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="container question-page" id="questionPage">
+        <i class="fa-solid fa-heart heart-icon"></i>
+        <h1><span class="name">Sophina</span>, will you be my Valentine?</h1>
+        <div class="buttons" id="buttonsContainer">
+            <button class="btn btn-yes" onclick="sayYes()">
+                <i class="fa-solid fa-check"></i> Yes
+            </button>
+            <!-- Placeholder to keep centering correct -->
+            <div class="btn-placeholder" id="btnPlaceholder"></div>
+        </div>
+        <!-- No button is outside so it can move freely -->
+        <button class="btn btn-no" id="noBtn">
+            <i class="fa-solid fa-xmark"></i> No
+        </button>
+    </div>
+
+    <div class="container celebration-page" id="celebrationPage">
+        <i class="fa-solid fa-heart big-heart"></i>
+        <h1>OHHH YEAHHHH</h1>
+        <p>holeh moleh</p>
+        <div class="cat-gallery" id="catGallery"></div>
+        <div class="love-text">
+            <span>I love you, Sophina</span>
+            <i class="fa-solid fa-heart"></i>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const questionPage = document.getElementById('questionPage');
+        const celebrationPage = document.getElementById('celebrationPage');
+        const heartsContainer = document.getElementById('heartsContainer');
+        const catsBackground = document.getElementById('catsBackground');
+        const catGallery = document.getElementById('catGallery');
+        const buttonsContainer = document.getElementById('buttonsContainer');
+
+        // Cat image sources using free APIs
+        const catImages = [
+            'https://cataas.com/cat?width=200&height=200&t=1',
+            'https://cataas.com/cat?width=200&height=200&t=2',
+            'https://cataas.com/cat?width=200&height=200&t=3',
+            'https://cataas.com/cat?width=200&height=200&t=4',
+            'https://cataas.com/cat?width=200&height=200&t=5',
+            'https://cataas.com/cat?width=200&height=200&t=6',
+            'https://cataas.com/cat?width=200&height=200&t=7',
+            'https://cataas.com/cat?width=200&height=200&t=8',
+            'https://cataas.com/cat/cute?width=200&height=200&t=9',
+            'https://cataas.com/cat/cute?width=200&height=200&t=10',
+            'https://cataas.com/cat/cute?width=200&height=200&t=11',
+            'https://cataas.com/cat/cute?width=200&height=200&t=12'
+        ];
+
+        // Create floating cat pictures in background
+        function createBackgroundCats() {
+            const positions = [
+                { left: '5%', top: '10%', size: 120, delay: 0 },
+                { left: '80%', top: '5%', size: 100, delay: 0.5 },
+                { left: '85%', top: '60%', size: 130, delay: 1 },
+                { left: '3%', top: '70%', size: 110, delay: 1.5 },
+                { left: '15%', top: '40%', size: 90, delay: 2 },
+                { left: '75%', top: '35%', size: 100, delay: 2.5 },
+                { left: '50%', top: '5%', size: 80, delay: 3 },
+                { left: '60%', top: '75%', size: 95, delay: 3.5 },
+            ];
+
+            positions.forEach((pos, i) => {
+                const img = document.createElement('img');
+                img.src = catImages[i];
+                img.className = 'cat-pic';
+                img.style.left = pos.left;
+                img.style.top = pos.top;
+                img.style.width = pos.size + 'px';
+                img.style.height = pos.size + 'px';
+                img.style.animationDelay = pos.delay + 's';
+                img.style.transform = `rotate(${(Math.random() - 0.5) * 20}deg)`;
+                catsBackground.appendChild(img);
+            });
+        }
+
+        createBackgroundCats();
+
+        // Position No button over the placeholder
+        function positionNoButton() {
+            const placeholder = document.getElementById('btnPlaceholder');
+            const placeholderRect = placeholder.getBoundingClientRect();
+
+            noBtn.style.left = placeholderRect.left + 'px';
+            noBtn.style.top = placeholderRect.top + 'px';
+        }
+
+        // Wait for fonts and layout to load then position
+        setTimeout(positionNoButton, 200);
+        window.addEventListener('resize', positionNoButton);
+
+        // Super smooth "No" button that glides away
+        document.addEventListener('mousemove', (e) => {
+            const rect = noBtn.getBoundingClientRect();
+            const btnCenterX = rect.left + rect.width / 2;
+            const btnCenterY = rect.top + rect.height / 2;
+
+            const distX = e.clientX - btnCenterX;
+            const distY = e.clientY - btnCenterY;
+            const distance = Math.sqrt(distX * distX + distY * distY);
+
+            // Detection radius
+            const detectionRadius = 120;
+
+            if (distance < detectionRadius) {
+                const padding = 30;
+                const maxX = window.innerWidth - rect.width - padding;
+                const maxY = window.innerHeight - rect.height - padding;
+
+                // Calculate escape direction (directly away from cursor)
+                const escapeAngle = Math.atan2(-distY, -distX);
+
+                // Gentle escape - moves proportionally to how close cursor is
+                const urgency = 1 - (distance / detectionRadius);
+                const escapeDistance = 30 + urgency * 50;
+
+                let newX = rect.left + Math.cos(escapeAngle) * escapeDistance;
+                let newY = rect.top + Math.sin(escapeAngle) * escapeDistance;
+
+                // Keep button within viewport
+                newX = Math.max(padding, Math.min(newX, maxX));
+                newY = Math.max(padding, Math.min(newY, maxY));
+
+                noBtn.style.left = newX + 'px';
+                noBtn.style.top = newY + 'px';
+            }
+        });
+
+        // Prevent click on No button
+        noBtn.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+        });
+
+        // Touch support for mobile - escape when tap is near the button
+        function escapeFromTouch(touchX, touchY) {
+            const rect = noBtn.getBoundingClientRect();
+            const btnCenterX = rect.left + rect.width / 2;
+            const btnCenterY = rect.top + rect.height / 2;
+
+            const distX = touchX - btnCenterX;
+            const distY = touchY - btnCenterY;
+            const distance = Math.sqrt(distX * distX + distY * distY);
+
+            // Larger detection radius for mobile (easier to trigger)
+            if (distance < 150) {
+                const padding = 30;
+                const maxX = window.innerWidth - rect.width - padding;
+                const maxY = window.innerHeight - rect.height - padding;
+
+                // Pick a random corner/edge to escape to
+                const escapePoints = [
+                    { x: padding, y: padding }, // top-left
+                    { x: maxX, y: padding }, // top-right
+                    { x: padding, y: maxY }, // bottom-left
+                    { x: maxX, y: maxY }, // bottom-right
+                    { x: maxX / 2, y: padding }, // top-center
+                    { x: maxX / 2, y: maxY }, // bottom-center
+                ];
+
+                // Filter out points too close to current touch
+                const validPoints = escapePoints.filter(p => {
+                    const d = Math.sqrt(Math.pow(p.x - touchX, 2) + Math.pow(p.y - touchY, 2));
+                    return d > 200;
+                });
+
+                // Pick a random valid escape point
+                const target = validPoints.length > 0
+                    ? validPoints[Math.floor(Math.random() * validPoints.length)]
+                    : escapePoints[Math.floor(Math.random() * escapePoints.length)];
+
+                noBtn.style.left = target.x + 'px';
+                noBtn.style.top = target.y + 'px';
+
+                return true;
+            }
+            return false;
+        }
+
+        // When user taps anywhere near the No button, it escapes
+        document.addEventListener('touchstart', (e) => {
+            const touch = e.touches[0];
+            escapeFromTouch(touch.clientX, touch.clientY);
+        }, { passive: true });
+
+        // Also escape during drag
+        document.addEventListener('touchmove', (e) => {
+            const touch = e.touches[0];
+            escapeFromTouch(touch.clientX, touch.clientY);
+        }, { passive: true });
+
+        // Prevent direct tap on the No button
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            // Immediately escape to a random spot
+            const padding = 30;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            noBtn.style.left = (padding + Math.random() * (maxX - padding)) + 'px';
+            noBtn.style.top = (padding + Math.random() * (maxY - padding)) + 'px';
+        });
+
+        function sayYes() {
+            questionPage.classList.add('hidden');
+            noBtn.style.display = 'none';
+
+            setTimeout(() => {
+                celebrationPage.classList.add('show');
+                createCatGallery();
+                createFloatingHearts();
+                createSparkles();
+            }, 300);
+        }
+
+        function createCatGallery() {
+            for (let i = 8; i < 12; i++) {
+                const img = document.createElement('img');
+                img.src = catImages[i];
+                img.style.animationDelay = (i - 8) * 0.2 + 's';
+                catGallery.appendChild(img);
+            }
+        }
+
+        function createFloatingHearts() {
+            const icons = ['fa-heart', 'fa-heart', 'fa-heart', 'fa-star', 'fa-cat'];
+
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('i');
+                    heart.className = 'fa-solid ' + icons[Math.floor(Math.random() * icons.length)] + ' floating-heart';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+                    heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+                    heart.style.color = ['#e74c3c', '#ff6b6b', '#c0392b', '#f39c12'][Math.floor(Math.random() * 4)];
+                    heartsContainer.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 6000);
+                }, i * 100);
+            }
+
+            setInterval(() => {
+                const heart = document.createElement('i');
+                heart.className = 'fa-solid ' + icons[Math.floor(Math.random() * icons.length)] + ' floating-heart';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+                heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+                heart.style.color = ['#e74c3c', '#ff6b6b', '#c0392b', '#f39c12'][Math.floor(Math.random() * 4)];
+                heartsContainer.appendChild(heart);
+                setTimeout(() => heart.remove(), 6000);
+            }, 300);
+        }
+
+        function createSparkles() {
+            setInterval(() => {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + 'vw';
+                sparkle.style.top = Math.random() * 100 + 'vh';
+                sparkle.style.background = ['gold', 'pink', 'red', 'hotpink', 'orange'][Math.floor(Math.random() * 5)];
+                heartsContainer.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1000);
+            }, 100);
+        }
+    </script>
+</body>
+</html>
